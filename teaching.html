@@ -9,19 +9,34 @@
 </head>
 <body>
 
-<nav class="site">
-  <div class="nav-inner">
+<header class="topbar">
+  <div class="topbar-inner">
     <a class="brand" href="index.html">Udit Sharma</a>
-    <div class="links">
+    <nav>
       <a href="index.html">Home</a>
       <a href="research.html">Research</a>
       <a href="teaching.html" aria-current="page">Teaching</a>
       <a href="service.html">Service</a>
-    </div>
+    </nav>
   </div>
-</nav>
+</header>
 
-<main>
+<div class="banner" role="presentation"></div>
+
+<div class="layout">
+  <aside class="profile">
+    <img src="headshot.jpg" alt="Udit Sharma" width="547" height="586">
+    <p class="p-name">Udit Sharma</p>
+    <p class="p-role">Assistant Professor of Marketing</p>
+    <p class="p-dept">Muma College of Business<br>University of South Florida</p>
+    <ul class="p-links">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg><a href="mailto:uditsharma@usf.edu">Email</a></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L1 9l11 6 9-4.9V17h2V9z" fill="currentColor"/><path d="M5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.8z" fill="currentColor"/></svg><a href="https://scholar.google.com/citations?user=U_LVWxAAAAAJ&amp;hl=en">Google Scholar</a></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4v11H4zM6 3.5a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4zM10 9h3.8v1.6h.1c.5-1 1.8-1.9 3.7-1.9 4 0 4.4 2.5 4.4 5.8V20h-4v-4.9c0-1.2 0-2.7-1.7-2.7s-2 1.3-2 2.6V20h-4z" fill="currentColor"/></svg><a href="https://www.linkedin.com/in/sharma-udit">LinkedIn</a></li>
+    </ul>
+  </aside>
+
+  <main>
 
   <header class="hero">
     <h1>Teaching</h1>
@@ -35,37 +50,17 @@
     <h2>Courses</h2>
 
     <h3>University of South Florida</h3>
-    <div class="grid">
-      <div class="card">
-        <h4>Research of Marketing Managers</h4>
-        <p class="yr">MAR 6646 · Graduate · 2026</p>
-        <p>Marketing research from the manager’s side: planning projects, working with research suppliers and using the results.</p>
-      </div>
-      <div class="card">
-        <h4>Marketing Research</h4>
-        <p class="yr">MAR 3613 · Undergraduate · 2024, 2025</p>
-        <p>Problem definition, research design, surveys, data analysis and reporting.</p>
-      </div>
-    </div>
+    <ul class="entries">
+      <li><h4>Research of Marketing Managers</h4><p class="yr">MAR 6646 · Graduate · 2026</p><p>Marketing research from the manager’s side: planning projects, working with research suppliers and using the results.</p></li>
+      <li><h4>Marketing Research</h4><p class="yr">MAR 3613 · Undergraduate · 2024, 2025</p><p>Problem definition, research design, surveys, data analysis and reporting.</p></li>
+    </ul>
 
     <h3>Michigan State University</h3>
-    <div class="grid">
-      <div class="card">
-        <h4>Marketing Research</h4>
-        <p class="yr">MKT 319 · Undergraduate · 2019, 2020</p>
-        <p>Introductory marketing research.</p>
-      </div>
-      <div class="card">
-        <h4>Quantitative Research Methods</h4>
-        <p class="yr">MKT 317 · Undergraduate · 2022</p>
-        <p>Statistics for marketing data.</p>
-      </div>
-      <div class="card">
-        <h4>Managerial Marketing</h4>
-        <p class="yr">MKT 327 · Undergraduate · 2023</p>
-        <p>Core marketing management.</p>
-      </div>
-    </div>
+    <ul class="entries">
+      <li><h4>Marketing Research</h4><p class="yr">MKT 319 · Undergraduate · 2019, 2020</p><p>Introductory marketing research.</p></li>
+      <li><h4>Quantitative Research Methods</h4><p class="yr">MKT 317 · Undergraduate · 2022</p><p>Statistics for marketing data.</p></li>
+      <li><h4>Managerial Marketing</h4><p class="yr">MKT 327 · Undergraduate · 2023</p><p>Core marketing management.</p></li>
+    </ul>
   </section>
 
   <section>
@@ -86,12 +81,10 @@
     </div>
   </section>
 
-</main>
+  </main>
+</div>
 
-<footer>
-  <span>© 2026 Udit Sharma</span>
-  <span><a href="mailto:uditsharma@usf.edu">uditsharma@usf.edu</a></span>
-</footer>
+<footer>© 2026 Udit Sharma</footer>
 
 </body>
 </html>
