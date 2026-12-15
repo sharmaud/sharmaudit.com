@@ -32,9 +32,9 @@ p { margin: 0 0 16px; }
 
 /* Layout */
 .layout { max-width: 1040px; margin: 0 auto; padding: 0 24px 64px; display: grid; grid-template-columns: 220px 1fr; gap: 56px; }
-.profile { margin-top: -120px; }
+.profile { margin-top: -100px; }
 .profile-inner { position: sticky; top: 76px; }
-.profile img { width: 100%; height: auto; display: block; border: 5px solid #fff; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+.profile img { width: 180px; max-width: 100%; height: auto; display: block; border: 5px solid #fff; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
 .p-name { font-weight: 700; font-size: 23px; line-height: 1.2; margin: 16px 0 2px; }
 .p-role { color: var(--muted); margin: 0 0 14px; font-size: 17px; }
 .p-dept { font-size: 17px; line-height: 1.45; margin: 0 0 20px; }
@@ -169,7 +169,7 @@ footer { background: var(--bar); padding: 26px 24px; font-size: 15px; color: var
   .layout { grid-template-columns: 1fr; gap: 0; }
   .profile { margin-top: -80px; text-align: center; }
   .profile-inner { position: static; }
-  .profile img { width: 150px; margin: 0 auto; }
+  .profile img { width: 128px; margin: 0 auto; }
   .p-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
   main { padding-top: 24px; }
   .hero h1 { font-size: 36px; }
