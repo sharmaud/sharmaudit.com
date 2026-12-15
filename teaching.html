@@ -6,17 +6,22 @@
 <title>Teaching | Udit Sharma</title>
 <meta name="description" content="Courses taught by Udit Sharma at the University of South Florida and Michigan State University.">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.className += " js";</script>
+<script src="site.js" defer></script>
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html">Udit Sharma</a>
+    <button class="menu-toggle" aria-expanded="false" aria-label="Menu">Menu</button>
     <nav>
       <a href="index.html">Home</a>
-      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="projects.html">Projects</a>
       <a href="teaching.html" aria-current="page">Teaching</a>
       <a href="service.html">Service</a>
+      <a href="contact.html">Contact</a>
     </nav>
   </div>
 </header>
@@ -25,6 +30,7 @@
 
 <div class="layout">
   <aside class="profile">
+   <div class="profile-inner">
     <img src="headshot.jpg" alt="Udit Sharma" width="547" height="586">
     <p class="p-name">Udit Sharma</p>
     <p class="p-role">Assistant Professor of Marketing</p>
@@ -33,58 +39,58 @@
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg><a href="mailto:uditsharma@usf.edu">Email</a></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L1 9l11 6 9-4.9V17h2V9z" fill="currentColor"/><path d="M5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.8z" fill="currentColor"/></svg><a href="https://scholar.google.com/citations?user=U_LVWxAAAAAJ&amp;hl=en">Google Scholar</a></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4v11H4zM6 3.5a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4zM10 9h3.8v1.6h.1c.5-1 1.8-1.9 3.7-1.9 4 0 4.4 2.5 4.4 5.8V20h-4v-4.9c0-1.2 0-2.7-1.7-2.7s-2 1.3-2 2.6V20h-4z" fill="currentColor"/></svg><a href="https://www.linkedin.com/in/sharma-udit">LinkedIn</a></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z" fill="currentColor"/></svg><a href="contact.html">Office</a></li>
     </ul>
+   </div>
   </aside>
 
   <main>
-
   <header class="hero">
     <h1>Teaching</h1>
-    <p class="lede">
-      I teach marketing research at USF, at the undergraduate and graduate levels. At Michigan State I taught
-      marketing research, quantitative research methods and managerial marketing.
-    </p>
+    <p class="lede">I teach marketing research at USF, at the undergraduate and graduate levels. At Michigan State I
+    taught marketing research, quantitative research methods and managerial marketing.</p>
   </header>
 
-  <section>
-    <h2>Courses</h2>
-
-    <h3>University of South Florida</h3>
-    <ul class="entries">
-      <li><h4>Research of Marketing Managers</h4><p class="yr">MAR 6646 · Graduate · 2026</p><p>Marketing research from the manager’s side: planning projects, working with research suppliers and using the results.</p></li>
-      <li><h4>Marketing Research</h4><p class="yr">MAR 3613 · Undergraduate · 2024, 2025</p><p>Problem definition, research design, surveys, data analysis and reporting.</p></li>
-    </ul>
-
-    <h3>Michigan State University</h3>
-    <ul class="entries">
-      <li><h4>Marketing Research</h4><p class="yr">MKT 319 · Undergraduate · 2019, 2020</p><p>Introductory marketing research.</p></li>
-      <li><h4>Quantitative Research Methods</h4><p class="yr">MKT 317 · Undergraduate · 2022</p><p>Statistics for marketing data.</p></li>
-      <li><h4>Managerial Marketing</h4><p class="yr">MKT 327 · Undergraduate · 2023</p><p>Core marketing management.</p></li>
+  <section class="reveal">
+    <h2>University of South Florida</h2>
+    <ul class="courses">
+      <li class="course"><span class="badge b1">MAR<br>6646</span><div><h4>Research of Marketing Managers</h4><span class="yr">Graduate · 2026</span><p>Marketing research from the manager’s side: planning projects, working with research suppliers and using the results.</p></div></li>
+      <li class="course"><span class="badge b2">MAR<br>3613</span><div><h4>Marketing Research</h4><span class="yr">Undergraduate · 2024, 2025</span><p>Problem definition, research design, surveys, data analysis and reporting.</p></div></li>
     </ul>
   </section>
 
-  <section>
-    <div class="two-col">
-      <div>
-        <h2>Recognition</h2>
-        <ul class="plain">
-          <li>Favorite Professor, USF Women’s Lacrosse Team <span class="yr">2026</span></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Mentoring</h2>
-
-        <ul class="plain">
-          <li>Yuyuan Pan, Michigan State University: dissertation committee member <span class="yr">2027</span></li>
-        </ul>
-      </div>
-    </div>
+  <section class="reveal">
+    <h2>Michigan State University</h2>
+    <ul class="courses">
+      <li class="course"><span class="badge b3">MKT<br>327</span><div><h4>Managerial Marketing</h4><span class="yr">Undergraduate · 2023</span><p>Core marketing management.</p></div></li>
+      <li class="course"><span class="badge b4">MKT<br>317</span><div><h4>Quantitative Research Methods</h4><span class="yr">Undergraduate · 2022</span><p>Statistics for marketing data.</p></div></li>
+      <li class="course"><span class="badge b5">MKT<br>319</span><div><h4>Marketing Research</h4><span class="yr">Undergraduate · 2019, 2020</span><p>Introductory marketing research.</p></div></li>
+    </ul>
   </section>
 
+  <section class="reveal">
+    <div class="callout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 01-4 4h-.3A5 5 0 0113 14.9V18h3v2H8v-2h3v-3.1A5 5 0 018.3 12H8a4 4 0 01-4-4V5h3zm0 4H6v1a2 2 0 001 1.7zm10 0v2.7A2 2 0 0018 8V7z" fill="currentColor"/></svg><p>Voted <b>Favorite Professor</b> by the USF Women’s Lacrosse Team, 2026.</p></div>
+    <h2>Mentoring</h2>
+    <ul class="plain">
+      <li>Yuyuan Pan, Michigan State University: dissertation committee member <span class="yr">2027</span></li>
+    </ul>
+  </section>
   </main>
 </div>
 
-<footer>© 2026 Udit Sharma</footer>
+<footer>
+  <div class="foot-inner">
+    <span>© 2026 Udit Sharma · Muma College of Business, University of South Florida</span>
+    <span class="foot-icons">
+      <a href="mailto:uditsharma@usf.edu" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      <a href="https://scholar.google.com/citations?user=U_LVWxAAAAAJ&amp;hl=en" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L1 9l11 6 9-4.9V17h2V9z" fill="currentColor"/><path d="M5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.8z" fill="currentColor"/></svg></a>
+      <a href="https://www.linkedin.com/in/sharma-udit" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4v11H4zM6 3.5a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4zM10 9h3.8v1.6h.1c.5-1 1.8-1.9 3.7-1.9 4 0 4.4 2.5 4.4 5.8V20h-4v-4.9c0-1.2 0-2.7-1.7-2.7s-2 1.3-2 2.6V20h-4z" fill="currentColor"/></svg></a>
+    </span>
+  </div>
+</footer>
+
+<button class="to-top" aria-label="Back to top">↑</button>
+<div class="toast" role="status" aria-live="polite"></div>
 
 </body>
 </html>

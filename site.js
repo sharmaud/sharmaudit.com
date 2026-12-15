@@ -1,0 +1,123 @@
+(function () {
+  // Phone menu
+  var toggle = document.querySelector('.menu-toggle');
+  var nav = document.querySelector('.topbar nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  // Fade sections in as they scroll into view
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('shown'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('shown'); });
+  }
+
+  // Back to top
+  var top = document.querySelector('.to-top');
+  if (top) {
+    window.addEventListener('scroll', function () {
+      top.classList.toggle('visible', window.scrollY > 500);
+    }, { passive: true });
+    top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  }
+
+  // Toast message
+  var toast = document.querySelector('.toast');
+  function say(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('visible');
+    clearTimeout(say.t);
+    say.t = setTimeout(function () { toast.classList.remove('visible'); }, 2200);
+  }
+
+  // Publications: filter and search
+  var pubs = document.querySelectorAll('.pub');
+  var chips = document.querySelectorAll('.chip');
+  var search = document.querySelector('#pub-search');
+  var empty = document.querySelector('.no-results');
+  var current = 'all';
+  function apply() {
+    var q = search ? search.value.trim().toLowerCase() : '';
+    var shown = 0;
+    pubs.forEach(function (p) {
+      var okStatus = current === 'all' || p.dataset.status === current || p.dataset.topic === current;
+      var okText = !q || p.textContent.toLowerCase().indexOf(q) !== -1;
+      var show = okStatus && okText;
+      p.hidden = !show;
+      if (show) shown++;
+    });
+    document.querySelectorAll('.pub-group').forEach(function (g) {
+      g.hidden = !g.querySelector('.pub:not([hidden])');
+    });
+    if (empty) empty.hidden = shown !== 0;
+  }
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      c.setAttribute('aria-pressed', 'true');
+      current = c.dataset.filter;
+      apply();
+    });
+  });
+  if (search) search.addEventListener('input', apply);
+  // Allow links like publications.html#topic=politics
+  var m = location.hash.match(/topic=([a-z]+)/);
+  if (m) {
+    var chip = document.querySelector('.chip[data-filter="' + m[1] + '"]');
+    if (chip) chip.click();
+  }
+
+  // Copy text, with a fallback for browsers that block the clipboard API
+  function copy(text, msg) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      say(ok ? msg : 'Could not copy automatically');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { say(msg); }, fallback);
+    } else { fallback(); }
+  }
+
+  // Cite buttons copy a citation
+  document.querySelectorAll('.cite').forEach(function (b) {
+    b.addEventListener('click', function () { copy(b.dataset.cite, 'Citation copied'); });
+  });
+
+  // Contact form opens the visitor's email app with the message filled in
+  var form = document.querySelector('#contact-form');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = form.name.value.trim();
+      var from = form.email.value.trim();
+      var msg = form.message.value.trim();
+      var subject = 'Message from ' + (name || 'your website');
+      var body = msg + '\n\n' + name + (from ? '\n' + from : '');
+      window.location.href = 'mailto:uditsharma@usf.edu?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      say('Opening your email app');
+    });
+  }
+
+  // Copy email button
+  var copyEmail = document.querySelector('.copy-email');
+  if (copyEmail) {
+    copyEmail.addEventListener('click', function () { copy('uditsharma@usf.edu', 'Email address copied'); });
+  }
+})();

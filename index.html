@@ -6,17 +6,22 @@
 <title>Udit Sharma | Assistant Professor of Marketing</title>
 <meta name="description" content="Udit Sharma, Assistant Professor of Marketing, Muma College of Business, University of South Florida.">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.className += " js";</script>
+<script src="site.js" defer></script>
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="index.html">Udit Sharma</a>
+    <button class="menu-toggle" aria-expanded="false" aria-label="Menu">Menu</button>
     <nav>
       <a href="index.html" aria-current="page">Home</a>
-      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="projects.html">Projects</a>
       <a href="teaching.html">Teaching</a>
       <a href="service.html">Service</a>
+      <a href="contact.html">Contact</a>
     </nav>
   </div>
 </header>
@@ -25,6 +30,7 @@
 
 <div class="layout">
   <aside class="profile">
+   <div class="profile-inner">
     <img src="headshot.jpg" alt="Udit Sharma" width="547" height="586">
     <p class="p-name">Udit Sharma</p>
     <p class="p-role">Assistant Professor of Marketing</p>
@@ -33,7 +39,9 @@
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg><a href="mailto:uditsharma@usf.edu">Email</a></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L1 9l11 6 9-4.9V17h2V9z" fill="currentColor"/><path d="M5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.8z" fill="currentColor"/></svg><a href="https://scholar.google.com/citations?user=U_LVWxAAAAAJ&amp;hl=en">Google Scholar</a></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4v11H4zM6 3.5a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4zM10 9h3.8v1.6h.1c.5-1 1.8-1.9 3.7-1.9 4 0 4.4 2.5 4.4 5.8V20h-4v-4.9c0-1.2 0-2.7-1.7-2.7s-2 1.3-2 2.6V20h-4z" fill="currentColor"/></svg><a href="https://www.linkedin.com/in/sharma-udit">LinkedIn</a></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z" fill="currentColor"/></svg><a href="contact.html">Office</a></li>
     </ul>
+   </div>
   </aside>
 
   <main>
@@ -50,44 +58,62 @@
     crises and credit defaults. I also study <b>corporate political activity and customer political identity</b>,
     <b>customer–firm relationships</b>, and <b>marketing experience among top executives</b>. Methodologically, I
     work in applied econometrics, causal inference and applied machine learning.</p>
-    <p>At USF I teach marketing research to undergraduate and graduate students.</p>
-    <p>More about my work is on the <a href="research.html">research</a>, <a href="teaching.html">teaching</a>
-    and <a href="service.html">service</a> pages. For questions or possible collaborations, you can
-    <a href="mailto:uditsharma@usf.edu">email me</a>.</p>
+    <p>At USF I teach marketing research to undergraduate and graduate students. You can read more in the
+    <a href="publications.html">publications</a> and <a href="projects.html">projects</a> sections, and I’m always
+    glad to hear about possible collaborations, so feel free to <a href="contact.html">get in touch</a>.</p>
   </section>
 
-  <section>
-    <div class="two-col">
-      <div>
-        <h2>Education</h2>
-        <ul class="timeline">
-          <li><span class="when">2024</span><div class="what"><h4>Ph.D., Marketing</h4><p class="where">Michigan State University, Eli Broad College of Business</p></div></li>
-          <li><span class="when">2018</span><div class="what"><h4>M.S., Marketing Research</h4><p class="where">Michigan State University</p></div></li>
-          <li><span class="when">2013</span><div class="what"><h4>M.B.A., Marketing and Finance</h4><p class="where">Nirma University, Ahmedabad, India · Gold Medal for the highest GPA in the program</p></div></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Honors and awards</h2>
-        <ul class="plain">
-          <li>Voted Favorite Professor by the USF Women’s Lacrosse Team <span class="yr">2026</span></li>
-          <li>AMA-Sheth Foundation Early Career Consortium Fellow <span class="yr">2025</span></li>
-          <li>AMS Doctoral Consortium Fellow <span class="yr">2023</span></li>
-          <li>Donald A. and Shirley M. Taylor Research Excellence Award, Michigan State University <span class="yr">2022, 2023</span></li>
-          <li>Gold Medal, highest GPA in the MBA program, Nirma University <span class="yr">2013</span></li>
-          <li>Gold Medal (West India), All India Management Association Business Simulation Competition <span class="yr">2012</span></li>
-        </ul>
-      </div>
+  <section class="reveal">
+    <h2>What I work on</h2>
+    <div class="topics">
+      <a class="topic" href="projects.html#disruptions"><img src="img/disruptions.jpg" alt="" width="96" height="72" loading="lazy"><span><b>Marketing during disruptions</b><small>Bankruptcies, economic crises and credit defaults.</small></span></a>
+      <a class="topic" href="projects.html#politics"><img src="img/politics.jpg" alt="" width="96" height="72" loading="lazy"><span><b>Political ideology in the marketplace</b><small>Political ideology of customers and executives.</small></span></a>
+      <a class="topic" href="projects.html#executives"><img src="img/executives.jpg" alt="" width="96" height="72" loading="lazy"><span><b>Marketing in the upper echelons</b><small>Marketing experience and values of top executives.</small></span></a>
+      <a class="topic" href="projects.html#satisfaction"><img src="img/satisfaction.jpg" alt="" width="96" height="72" loading="lazy"><span><b>Customer satisfaction and firm performance</b><small>When customer satisfaction pays off for firms.</small></span></a>
     </div>
   </section>
 
-  <section id="contact">
-    <h2>Office</h2>
-    <p>BSN 3527, Muma College of Business<br>University of South Florida<br>4202 E. Fowler Avenue, Tampa, FL 33620</p>
+  <section class="reveal">
+    <div class="callout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 01-4 4h-.3A5 5 0 0113 14.9V18h3v2H8v-2h3v-3.1A5 5 0 018.3 12H8a4 4 0 01-4-4V5h3zm0 4H6v1a2 2 0 001 1.7zm10 0v2.7A2 2 0 0018 8V7z" fill="currentColor"/></svg><p>My paper “Political Extremism and Post-Purchase Customer–Brand Relationships” is
+    published in the <i>Journal of Marketing</i> (2026). <a href="publications.html#jm">See the paper</a>.</p></div>
+  </section>
+
+  <section class="reveal">
+    <h2>Education</h2>
+    <ul class="timeline">
+      <li><span class="when">2024</span><div class="what"><h4>Ph.D., Marketing</h4><p class="where">Michigan State University, Eli Broad College of Business</p></div></li>
+      <li><span class="when">2018</span><div class="what"><h4>M.S., Marketing Research</h4><p class="where">Michigan State University</p></div></li>
+      <li><span class="when">2013</span><div class="what"><h4>M.B.A., Marketing and Finance</h4><p class="where">Nirma University, Ahmedabad, India · Gold Medal for the highest GPA in the program</p></div></li>
+    </ul>
+  </section>
+
+  <section class="reveal">
+    <h2>Honors and awards</h2>
+    <ul class="plain">
+      <li>Voted Favorite Professor by the USF Women’s Lacrosse Team <span class="yr">2026</span></li>
+      <li>AMA-Sheth Foundation Early Career Consortium Fellow <span class="yr">2025</span></li>
+      <li>AMS Doctoral Consortium Fellow <span class="yr">2023</span></li>
+      <li>Donald A. and Shirley M. Taylor Research Excellence Award, Michigan State University <span class="yr">2022, 2023</span></li>
+      <li>Gold Medal, highest GPA in the MBA program, Nirma University <span class="yr">2013</span></li>
+      <li>Gold Medal (West India), All India Management Association Business Simulation Competition <span class="yr">2012</span></li>
+    </ul>
   </section>
   </main>
 </div>
 
-<footer>© 2026 Udit Sharma</footer>
+<footer>
+  <div class="foot-inner">
+    <span>© 2026 Udit Sharma · Muma College of Business, University of South Florida</span>
+    <span class="foot-icons">
+      <a href="mailto:uditsharma@usf.edu" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      <a href="https://scholar.google.com/citations?user=U_LVWxAAAAAJ&amp;hl=en" aria-label="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L1 9l11 6 9-4.9V17h2V9z" fill="currentColor"/><path d="M5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.8z" fill="currentColor"/></svg></a>
+      <a href="https://www.linkedin.com/in/sharma-udit" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4v11H4zM6 3.5a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4zM10 9h3.8v1.6h.1c.5-1 1.8-1.9 3.7-1.9 4 0 4.4 2.5 4.4 5.8V20h-4v-4.9c0-1.2 0-2.7-1.7-2.7s-2 1.3-2 2.6V20h-4z" fill="currentColor"/></svg></a>
+    </span>
+  </div>
+</footer>
+
+<button class="to-top" aria-label="Back to top">↑</button>
+<div class="toast" role="status" aria-live="polite"></div>
 
 </body>
 </html>
