@@ -19,8 +19,7 @@ p { margin: 0 0 16px; }
 
 /* Top bar */
 .topbar { background: var(--bar); position: sticky; top: 0; z-index: 20; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
-.topbar-inner { max-width: 1140px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; }
-.brand { font-weight: 700; font-size: 23px; color: var(--ink); text-decoration: none; }
+.topbar-inner { max-width: 1140px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: flex-end; gap: 12px 24px; }
 .topbar nav { display: flex; gap: 6px; flex-wrap: wrap; }
 .topbar nav a { color: var(--ink); text-decoration: none; font-size: 17px; padding: 4px 10px; border-radius: 4px; transition: background .2s, color .2s; }
 .topbar nav a:hover { background: #e7e3da; }
