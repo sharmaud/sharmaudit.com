@@ -53,6 +53,8 @@ main { min-width: 0; padding-top: 36px; }
 
 .hero { margin-bottom: 8px; }
 .hero h1 { font-size: 46px; line-height: 1.1; margin: 0 0 14px; }
+/* home page: "About me" uses the same size as the section headings below it */
+.hero h1.as-h2 { font-size: 29px; line-height: 1.25; margin: 0 0 14px; }
 .lede { font-size: 21px; line-height: 1.45; margin: 0 0 20px; color: #333; }
 section { padding: 16px 0 30px; }
 h2 { font-size: 29px; margin: 24px 0 18px; }
