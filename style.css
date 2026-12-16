@@ -52,6 +52,8 @@ p { margin: 0 0 16px; }
 .page-publications main a, .page-projects main a { text-decoration: none; }
 .page-publications main a:hover, .page-publications main a:focus-visible,
 .page-projects main a:hover, .page-projects main a:focus-visible { text-decoration: underline; }
+.page-publications main a.thumb, .page-publications main a.btn,
+.page-projects main a.btn { text-decoration: none; }
 
 main { min-width: 0; padding-top: 36px; }
 
