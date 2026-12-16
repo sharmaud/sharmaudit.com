@@ -48,6 +48,10 @@ p { margin: 0 0 16px; }
 .p-links svg { width: 17px; height: 17px; color: var(--accent); flex: none; }
 .p-links a { text-decoration: none; }
 .p-links a:hover, .p-links a:focus-visible { text-decoration: underline; }
+/* Publications and Projects: links without underlines; underline shows on hover */
+.page-publications main a, .page-projects main a { text-decoration: none; }
+.page-publications main a:hover, .page-publications main a:focus-visible,
+.page-projects main a:hover, .page-projects main a:focus-visible { text-decoration: underline; }
 
 main { min-width: 0; padding-top: 36px; }
 
