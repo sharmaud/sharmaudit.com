@@ -34,6 +34,7 @@ p { margin: 0 0 16px; }
 .profile { margin-top: -100px; }
 .profile-inner { position: sticky; top: 76px; }
 .profile img { width: 180px; max-width: 100%; height: auto; display: block; border: 5px solid #fff; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+.monogram { width: 180px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: var(--accent); color: #fff; font-weight: 700; font-size: 76px; letter-spacing: .02em; border: 5px solid #fff; box-shadow: 0 4px 14px rgba(0,0,0,.12); user-select: none; }
 .p-name { font-weight: 700; font-size: 23px; line-height: 1.2; margin: 16px 0 2px; }
 .p-role { color: var(--muted); margin: 0 0 14px; font-size: 17px; }
 .p-dept { font-size: 17px; line-height: 1.45; margin: 0 0 20px; }
@@ -171,6 +172,7 @@ footer { background: var(--bar); padding: 26px 24px; font-size: 15px; color: var
   .profile { margin-top: -80px; text-align: center; }
   .profile-inner { position: static; }
   .profile img { width: 128px; margin: 0 auto; }
+  .monogram { width: 128px; font-size: 54px; margin: 0 auto; }
   .p-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
   main { padding-top: 24px; }
   .hero h1 { font-size: 36px; }
