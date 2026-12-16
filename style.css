@@ -107,6 +107,9 @@ h3 { font-size: 21px; margin: 22px 0 8px; }
 .pub .note { margin: 2px 0 0; font-size: 16px; color: var(--muted); font-style: italic; }
 .no-results { color: var(--muted); font-style: italic; }
 .footnote { font-size: 15px; color: var(--muted); }
+.pub .cites-wrap { white-space: nowrap; }
+.pub .cites { color: var(--muted); text-decoration-color: #cfc9bd; }
+.pub .cites:hover { color: var(--accent); text-decoration-color: currentColor; }
 
 /* Projects */
 .project { display: grid; grid-template-columns: 168px 1fr; gap: 24px; padding: 0 0 34px; }
