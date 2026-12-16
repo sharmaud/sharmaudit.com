@@ -27,11 +27,13 @@ p { margin: 0 0 16px; }
 .menu-toggle { display: none; background: none; border: 1px solid #cfc9bd; border-radius: 4px; padding: 6px 10px; font: inherit; font-size: 16px; cursor: pointer; color: var(--ink); }
 
 /* Banner */
-.banner { height: 240px; background: #1f5a4a url("img/banner.jpg?v=664058c3") center 60% / cover no-repeat; }
+.banner { height: 240px; position: relative; overflow: hidden; background: #1f5a4a; }
+/* the photo sits on a slightly taller layer so it can drift as the page scrolls */
+.banner::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: -90px; background: url("img/banner.jpg?v=664058c3") center bottom / cover no-repeat; transform: translate3d(0, var(--drift, 0px), 0); will-change: transform; }
 
 /* Layout */
 .layout { max-width: 1040px; margin: 0 auto; padding: 0 24px 64px; display: grid; grid-template-columns: 220px 1fr; gap: 56px; }
-.profile { margin-top: -100px; }
+.profile { margin-top: -100px; position: relative; z-index: 1; }
 .profile-inner { position: sticky; top: 76px; }
 .profile img { width: 180px; max-width: 100%; height: auto; display: block; border: 5px solid #fff; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
 .monogram { width: 180px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: var(--accent); color: #fff; font-weight: 700; font-size: 76px; letter-spacing: .02em; border: 5px solid #fff; box-shadow: 0 4px 14px rgba(0,0,0,.12); user-select: none; }

@@ -9,6 +9,23 @@
     });
   }
 
+  // Skyline drifts gently as the page scrolls (off for visitors who prefer reduced motion)
+  var banner = document.querySelector('.banner');
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (banner && !still) {
+    var ticking = false;
+    var drift = function () {
+      ticking = false;
+      var y = window.scrollY;
+      if (y > 600) return;
+      banner.style.setProperty('--drift', Math.min(y * 0.3, 90).toFixed(1) + 'px');
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(drift); }
+    }, { passive: true });
+    drift();
+  }
+
   // Fade sections in as they scroll into view
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
