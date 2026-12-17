@@ -207,3 +207,40 @@ footer { background: linear-gradient(135deg, #2c4a73, var(--accent-dark)); box-s
   footer { padding-bottom: 84px; } /* keeps the footer icons clear of the back-to-top button */
 }
 
+
+/* ---- Calmer Publications and Research Portfolio (Dec 2026) ---- */
+.toolbar { margin: 6px 0 10px; }
+.topics-row { margin: 0 0 30px; gap: 4px 14px; }
+.topics-row .label { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+.chip { font-size: 15px; padding: 4px 13px; }
+.chip.quiet { border: 0; padding: 2px 0; border-radius: 0; background: none; color: var(--muted); border-bottom: 2px solid transparent; }
+.chip.quiet:hover { color: var(--accent); border-color: transparent; }
+.chip.quiet[aria-pressed="true"] { background: none; color: var(--accent); border-bottom-color: var(--gold); }
+.search { min-width: 160px; max-width: 240px; margin-left: auto; font-size: 15px; padding: 5px 12px; }
+.pub { grid-template-columns: 140px 1fr; gap: 26px; padding: 26px 0; border-top: 1px solid var(--line); }
+.pub-group h2 + .pub, .pub-group .pub:first-of-type { border-top: 0; padding-top: 4px; }
+.thumb { width: 140px; height: 118px; padding: 10px 11px; }
+.thumb b { font-size: 14.5px; }
+.thumb small { font-size: 12.5px; }
+.pub h3 { font-size: 19px; margin: 0 0 6px; }
+.pub .authors { font-size: 16.5px; color: #444; }
+.actions { gap: 4px 18px; margin-top: 10px; }
+.act { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 15px; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none; }
+.act svg { width: 14px; height: 14px; }
+.act:hover, .act:focus-visible { color: var(--accent); }
+.act:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.page-publications main a.act { text-decoration: none; }
+.project { padding: 30px 0; border-top: 1px solid var(--line); gap: 28px; }
+.project:first-of-type { border-top: 0; padding-top: 6px; }
+.project p { margin: 0 0 4px; }
+.papers { list-style: none; padding: 0; margin: 12px 0 0; }
+.papers li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 16.5px; line-height: 1.45; }
+.papers li:first-child { border-top: 0; }
+.papers a { color: var(--ink); }
+.papers a:hover { color: var(--accent); }
+.papers .meta { display: block; font-size: 14.5px; color: var(--muted); margin-top: 2px; }
+@media (max-width: 760px) {
+  .search { max-width: none; margin-left: 0; }
+  .pub { gap: 12px; }
+  .thumb { width: 100%; height: auto; }
+}
