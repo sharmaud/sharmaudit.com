@@ -275,3 +275,12 @@ i, em, .pub .note, .no-results { font-style: normal; }
 @media (min-width: 761px) and (min-resolution: 1.5dppx) {
   .banner::before { background-image: url("img/banner-2x.jpg?v=5c27270a"); }
 }
+
+/* Service page: same card rows as Teaching, with a role on each card */
+.course .badge.t { font-size: 17px; line-height: 1.15; }
+.course.svc .papers { margin-top: 0; }
+.course.svc .papers li:first-child { padding-top: 2px; }
+@media (max-width: 760px) {
+  .course.svc { grid-template-columns: 112px 1fr; }
+  .course.svc .badge.t { width: 112px; font-size: 14px; }
+}
