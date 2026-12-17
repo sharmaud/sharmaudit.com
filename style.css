@@ -270,3 +270,8 @@ footer { background: linear-gradient(135deg, #2c4a73, var(--accent-dark)); box-s
 
 /* Source Serif is loaded in upright only, so keep text upright rather than faking italics */
 i, em, .pub .note, .no-results { font-style: normal; }
+
+/* Sharper banner on high-resolution laptop and desktop screens; phones keep the lighter file */
+@media (min-width: 761px) and (min-resolution: 1.5dppx) {
+  .banner::before { background-image: url("img/banner-2x.jpg?v=5c27270a"); }
+}
