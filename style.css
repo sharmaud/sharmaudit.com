@@ -284,3 +284,11 @@ i, em, .pub .note, .no-results { font-style: normal; }
   .course.svc { grid-template-columns: 112px 1fr; }
   .course.svc .badge.t { width: 112px; font-size: 14px; }
 }
+
+/* Smaller monogram tile (same width as the publication and course cards) */
+.monogram { width: 140px; font-size: 53px; outline-offset: -12px; }
+.profile { margin-top: -80px; }
+@media (max-width: 760px) {
+  .profile { margin-top: -64px; }
+  .monogram { width: 104px; font-size: 39px; outline-offset: -9px; }
+}
