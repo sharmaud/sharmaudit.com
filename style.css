@@ -169,16 +169,17 @@ h3 { font-size: 21px; margin: 22px 0 8px; }
 .map { width: 100%; height: 300px; border: 0; border-radius: 6px; margin-top: 8px; }
 
 /* Footer */
-footer { background: var(--sand); border-top: 3px solid var(--gold); padding: 30px 24px; font-size: 15px; color: #4e4a44; }
+footer { background: linear-gradient(135deg, #2c4a73, var(--accent-dark)); box-shadow: inset 0 3px 0 var(--gold); padding: 30px 24px; font-size: 15px; color: #e3e8f0; }
 .foot-inner { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
 .foot-icons { display: flex; gap: 14px; }
 .foot-icons a { color: var(--accent); display: inline-flex; width: 34px; height: 34px; border-radius: 50%; align-items: center; justify-content: center; background: #fff; transition: transform .2s, background .2s; }
-.foot-icons a:hover { transform: translateY(-2px); background: var(--accent); color: #fff; }
+.foot-icons a:hover, .foot-icons a:focus-visible { transform: translateY(-2px); background: var(--gold); color: var(--accent-dark); }
 .foot-icons svg { width: 17px; height: 17px; }
 
 /* Back to top and toast */
 .to-top { position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 20px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.18); opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .25s, transform .25s; z-index: 30; }
 .to-top.visible { opacity: 1; pointer-events: auto; transform: none; }
+.to-top { box-shadow: 0 0 0 2px var(--gold), 0 4px 12px rgba(0,0,0,.18); }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: var(--accent); color: #fff; padding: 9px 18px; border-radius: 999px; font-size: 16px; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; z-index: 40; }
 .toast.visible { opacity: 1; transform: translate(-50%, 0); }
 
@@ -203,5 +204,6 @@ footer { background: var(--sand); border-top: 3px solid var(--gold); padding: 30
   .thumb small { text-align: right; flex: none; }
   .project { grid-template-columns: 1fr; gap: 10px; }
   .project img { width: 100%; height: 150px; }
+  footer { padding-bottom: 84px; } /* keeps the footer icons clear of the back-to-top button */
 }
 
