@@ -328,3 +328,20 @@ i, em, .pub .note, .no-results { font-style: normal; }
   .deg { min-height: 0; }
   .deg small { margin-top: 6px; }
 }
+
+/* Research Portfolio: funding cards, tiles, and method chips */
+.deg-cards.two { grid-template-columns: 1fr 1fr; }
+.deg.fund { min-height: 0; }
+.deg.fund b { font-size: 30px; line-height: 1.1; margin: 8px 0 4px; letter-spacing: .01em; }
+.deg.fund small { margin-top: 6px; }
+.hon-cards.one { grid-template-columns: 1fr; }
+.hon b a { color: var(--accent); text-decoration: none; }
+.hon b a:hover { color: var(--accent-dark); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.tile-label { font-size: 15px; letter-spacing: .04em; color: var(--muted); font-weight: 600; margin: 4px 0 12px; }
+.tile-label + .hon-cards + .tile-label, .hon-cards + .tile-label { margin-top: 26px; }
+.method-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 10px; }
+.method-chips span { padding: 6px 14px; border: 1px solid var(--gold); border-radius: 999px; color: var(--accent); font-size: 15px; background: #fff; }
+.method-note { color: var(--muted); font-size: 15px; margin: 0; }
+@media (max-width: 760px) {
+  .deg-cards.two { grid-template-columns: 1fr; }
+}
