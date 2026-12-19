@@ -64,6 +64,8 @@
   var search = document.querySelector('#pub-search');
   var empty = document.querySelector('.no-results');
   var current = 'all';
+  var topicHead = document.querySelector('.topic-head');
+  var other = document.querySelector('.other-research');
   function apply() {
     var q = search ? search.value.trim().toLowerCase() : '';
     var shown = 0;
@@ -78,6 +80,25 @@
       g.hidden = !g.querySelector('.pub:not([hidden])');
     });
     if (empty) empty.hidden = shown !== 0;
+    // A topic shows its papers in full, then the rest of the work as a short list
+    var topicChip = document.querySelector('.chip.quiet[data-filter="' + current + '"]');
+    document.body.classList.toggle('topic-mode', !!topicChip);
+    if (topicHead) {
+      topicHead.hidden = !topicChip;
+      if (topicChip) {
+        topicHead.querySelector('h2').textContent = topicChip.dataset.name;
+        topicHead.querySelector('.count').textContent = shown + (shown === 1 ? ' paper' : ' papers');
+      }
+    }
+    if (other) {
+      var n = 0;
+      other.querySelectorAll('li').forEach(function (li) {
+        var s = !!topicChip && li.dataset.topic !== current;
+        li.hidden = !s;
+        if (s) n++;
+      });
+      other.hidden = !topicChip || !!q || n === 0;
+    }
   }
   chips.forEach(function (c) {
     c.addEventListener('click', function () {
@@ -88,6 +109,23 @@
     });
   });
   if (search) search.addEventListener('input', apply);
+  function showAll() {
+    var all = document.querySelector('.chip[data-filter="all"]');
+    if (all) all.click();
+  }
+  var showAllBtn = document.querySelector('.show-all');
+  if (showAllBtn) showAllBtn.addEventListener('click', showAll);
+  if (other) other.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    e.preventDefault();
+    showAll();
+    var target = document.getElementById(a.getAttribute('href').slice(1));
+    if (target) {
+      target.classList.add('shown');
+      target.scrollIntoView({ block: 'start' });
+    }
+  });
   // Allow links like publications.html#topic=politics
   var m = location.hash.match(/topic=([a-z]+)/);
   if (m) {
