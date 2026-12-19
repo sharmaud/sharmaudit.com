@@ -66,11 +66,19 @@
   var current = 'all';
   var topicHead = document.querySelector('.topic-head');
   var other = document.querySelector('.other-research');
+  // Each paper's home group, so a topic view can move the other papers below and put them back after
+  var homes = [];
+  pubs.forEach(function (p) { homes.push([p, p.parentNode]); });
   function apply() {
+    var topicChip = document.querySelector('.chip.quiet[data-filter="' + current + '"]');
+    homes.forEach(function (h) {
+      var dest = topicChip && other && h[0].dataset.topic !== current ? other : h[1];
+      dest.appendChild(h[0]);
+    });
     var q = search ? search.value.trim().toLowerCase() : '';
     var shown = 0;
     pubs.forEach(function (p) {
-      var okStatus = current === 'all' || p.dataset.status === current || p.dataset.topic === current;
+      var okStatus = current === 'all' || !!topicChip || p.dataset.status === current;
       var okText = !q || p.textContent.toLowerCase().indexOf(q) !== -1;
       var show = okStatus && okText;
       p.hidden = !show;
@@ -79,25 +87,17 @@
     document.querySelectorAll('.pub-group').forEach(function (g) {
       g.hidden = !g.querySelector('.pub:not([hidden])');
     });
+    if (other && !topicChip) other.hidden = true;
     if (empty) empty.hidden = shown !== 0;
-    // A topic shows its papers in full, then the rest of the work as a short list
-    var topicChip = document.querySelector('.chip.quiet[data-filter="' + current + '"]');
+    // A topic shows its own papers first, then the rest under Other research
     document.body.classList.toggle('topic-mode', !!topicChip);
     if (topicHead) {
       topicHead.hidden = !topicChip;
       if (topicChip) {
         topicHead.querySelector('h2').textContent = topicChip.dataset.name;
-        topicHead.querySelector('.count').textContent = shown + (shown === 1 ? ' paper' : ' papers');
+        var mine = document.querySelectorAll('.pub[data-topic="' + current + '"]:not([hidden])').length;
+        topicHead.querySelector('.count').textContent = mine + (mine === 1 ? ' paper' : ' papers');
       }
-    }
-    if (other) {
-      var n = 0;
-      other.querySelectorAll('li').forEach(function (li) {
-        var s = !!topicChip && li.dataset.topic !== current;
-        li.hidden = !s;
-        if (s) n++;
-      });
-      other.hidden = !topicChip || !!q || n === 0;
     }
   }
   chips.forEach(function (c) {
@@ -115,17 +115,7 @@
   }
   var showAllBtn = document.querySelector('.show-all');
   if (showAllBtn) showAllBtn.addEventListener('click', showAll);
-  if (other) other.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href^="#"]');
-    if (!a) return;
-    e.preventDefault();
-    showAll();
-    var target = document.getElementById(a.getAttribute('href').slice(1));
-    if (target) {
-      target.classList.add('shown');
-      target.scrollIntoView({ block: 'start' });
-    }
-  });
+
   // Allow links like publications.html#topic=politics
   var m = location.hash.match(/topic=([a-z]+)/);
   if (m) {

@@ -306,7 +306,7 @@ i, em, .pub .note, .no-results { font-style: normal; }
 .topic-head p { display: flex; align-items: center; gap: 14px; margin: 0; color: var(--muted); font-size: 15px; }
 .topic-head .act { margin: 0; }
 .topic-mode .pub-group { padding: 0; }
-.topic-mode .pub-group h2 { display: none; }
-.topic-mode .pub-group .pub:first-of-type { border-top: 1px solid var(--line); padding-top: 26px; }
+.topic-mode .pub-group:not(.other-research) h2 { display: none; }
+.topic-mode .pub-group:not(.other-research) .pub:first-of-type { border-top: 1px solid var(--line); padding-top: 26px; }
 .other-research { margin-top: 18px; }
 .pub { scroll-margin-top: 80px; }
