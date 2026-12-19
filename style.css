@@ -292,3 +292,10 @@ i, em, .pub .note, .no-results { font-style: normal; }
   .profile { margin-top: -64px; }
   .monogram { width: 104px; font-size: 39px; outline-offset: -9px; }
 }
+
+/* Total citations line under the Publications intro */
+.cites-total { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: -8px 0 22px; font-size: 15px; color: var(--muted); }
+.cites-total svg { width: 16px; height: 16px; color: var(--gold); }
+.cites-total a { color: var(--accent); font-weight: 600; }
+.cites-total span::before { content: "·"; margin-right: 10px; }
+@media (max-width: 760px) { .cites-total span { flex-basis: 100%; padding-left: 26px; } .cites-total span::before { content: none; } }
