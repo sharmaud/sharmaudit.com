@@ -294,11 +294,9 @@ i, em, .pub .note, .no-results { font-style: normal; }
 }
 
 /* Total citations line under the Publications intro */
-.cites-total { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: -8px 0 22px; font-size: 15px; color: var(--muted); }
-.cites-total svg { width: 16px; height: 16px; color: var(--gold); }
+.cites-total { display: flex; align-items: baseline; gap: 10px; margin: -8px 0 22px; font-size: 15px; color: var(--muted); }
+.cites-total svg { width: 16px; height: 16px; flex: none; color: var(--gold); align-self: flex-start; margin-top: 4px; }
 .cites-total a { color: var(--accent); font-weight: 600; }
-.cites-total span::before { content: "·"; margin-right: 10px; }
-@media (max-width: 760px) { .cites-total span { flex-basis: 100%; padding-left: 26px; } .cites-total span::before { content: none; } }
 
 /* Topic view: chosen topic in full cards, other papers as a short list */
 .topic-head { margin: 26px 0 4px; }
