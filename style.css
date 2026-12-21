@@ -39,7 +39,7 @@ p { margin: 0 0 16px; }
 /* Banner */
 .banner { height: 240px; position: relative; overflow: hidden; background: #1d3557; }
 /* the photo sits on a slightly taller layer so it can drift as the page scrolls */
-.banner::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: -90px; background: url("img/banner.jpg?v=6b18150a") center bottom / cover no-repeat; transform: translate3d(0, var(--drift, 0px), 0); will-change: transform; }
+.banner::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: -90px; background: url("img/banner.jpg?v=33262156") center bottom / cover no-repeat; transform: translate3d(0, var(--drift, 0px), 0); will-change: transform; }
 
 /* Layout */
 .layout { max-width: 1040px; margin: 0 auto; padding: 0 24px 64px; display: grid; grid-template-columns: 220px 1fr; gap: 56px; }
@@ -273,7 +273,7 @@ i, em, .pub .note, .no-results { font-style: normal; }
 
 /* Sharper banner on high-resolution laptop and desktop screens; phones keep the lighter file */
 @media (min-width: 761px) and (min-resolution: 1.5dppx) {
-  .banner::before { background-image: url("img/banner-2x.jpg?v=4002c826"); }
+  .banner::before { background-image: url("img/banner-2x.jpg?v=5c27270a"); }
 }
 
 /* Service page: same card rows as Teaching, with a role on each card */
