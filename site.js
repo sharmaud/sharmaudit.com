@@ -96,7 +96,10 @@
       if (topicChip) {
         topicHead.querySelector('h2').textContent = topicChip.dataset.name;
         var mine = document.querySelectorAll('.pub[data-topic="' + current + '"]:not([hidden])').length;
-        topicHead.querySelector('.count').textContent = mine + (mine === 1 ? ' paper' : ' papers');
+        var ch = document.querySelectorAll('.pub[data-topic="' + current + '"][data-status="chapter"]:not([hidden])').length;
+        var n = mine - ch;
+        topicHead.querySelector('.count').textContent = n + (n === 1 ? ' paper' : ' papers') +
+          (ch ? ' and ' + ch + (ch === 1 ? ' book chapter' : ' book chapters') : '');
       }
     }
   }
