@@ -169,3 +169,64 @@
     copyEmail.addEventListener('click', function () { copy('uditsharma@usf.edu', 'Email address copied'); });
   }
 })();
+
+// Datasets page: access filter, search, and collapsible groups
+(function () {
+  var box = document.querySelector('#ds-search');
+  if (!box) return;
+  var chips = document.querySelectorAll('.ds-chip');
+  var groups = document.querySelectorAll('.ds-group');
+  var status = document.querySelector('.ds-status span');
+  var toggle = document.querySelector('.ds-toggle');
+  var none = document.querySelector('.ds-empty');
+  var access = 'all';
+  function label() {
+    var closed = document.querySelector('.ds-group:not([hidden]):not([open])');
+    toggle.textContent = closed ? 'Open all' : 'Close all';
+  }
+  function apply() {
+    var words = box.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var filtering = access !== 'all' || words.length > 0;
+    var total = 0;
+    groups.forEach(function (g, i) {
+      var head = g.querySelector('h2').textContent.toLowerCase();
+      var n = 0;
+      g.querySelectorAll('.ds').forEach(function (d) {
+        var text = head + ' ' + d.textContent.toLowerCase();
+        var show = (access === 'all' || d.dataset.access === access) &&
+          words.every(function (w) { return text.indexOf(w) !== -1; });
+        d.hidden = !show;
+        if (show) n++;
+      });
+      g.querySelector('.ds-count').textContent = n;
+      g.hidden = n === 0;
+      g.open = words.length ? true : filtering ? g.open : i === 0;
+      total += n;
+    });
+    status.textContent = total + (total === 1 ? ' source' : ' sources');
+    none.hidden = total !== 0;
+    toggle.hidden = total === 0;
+    label();
+  }
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      access = c.dataset.access;
+      apply();
+    });
+  });
+  box.addEventListener('input', apply);
+  toggle.addEventListener('click', function () {
+    var open = toggle.textContent === 'Open all';
+    groups.forEach(function (g) { g.open = open; });
+    label();
+  });
+  groups.forEach(function (g) { g.addEventListener('toggle', label); });
+  // A link such as datasets.html#reviews opens that group
+  function fromHash() {
+    var g = location.hash && document.getElementById(location.hash.slice(1));
+    if (g && g.classList.contains('ds-group')) { g.open = true; g.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
